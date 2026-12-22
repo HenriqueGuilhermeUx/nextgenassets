@@ -9,6 +9,7 @@ import { Request } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { randomUUID } from 'crypto';
 import { WooviPixAdapter } from './woovi-pix-adapter';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const logger = new Logger('WooviWebhook');
 const prisma = new PrismaClient();
@@ -28,7 +29,7 @@ export class WooviWebhookController {
       hasAppId: !!process.env.WOOVI_APP_ID,
       hasFromPixKey: !!process.env.WOOVI_FROM_PIX_KEY,
       hasNextgenPixKey: !!(process.env.WOOVI_NEXTGEN_PIX_KEY || process.env.WOOVI_FROM_PIX_KEY),
-      apiUrl: process.env.WOOVI_API_URL || 'https://api.woovi.com'
+      apiUrl: normalizeWooviApiUrl(process.env.WOOVI_API_URL)
     };
     return { success: true, ts: Date.now(), config: cfg };
   }

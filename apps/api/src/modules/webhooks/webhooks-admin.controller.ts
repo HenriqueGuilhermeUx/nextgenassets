@@ -10,6 +10,7 @@ import * as https from 'https';
 import { URL } from 'url';
 import { EfiWebhookRegistrar } from './efi-webhook-registrar.service';
 import { EfiPixAdapter } from '../destinations/providers/efi-pix-adapter';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 @Controller('admin/webhooks')
 export class WebhooksAdminController {
@@ -783,7 +784,7 @@ export class WebhooksAdminController {
   @Post('woovi-test')
   async wooviTest(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     const fromPixKey = process.env.WOOVI_FROM_PIX_KEY;
 
     if (!appId) {
@@ -857,7 +858,7 @@ export class WebhooksAdminController {
       enabled: process.env.WOOVI_ENABLED !== 'false',
       hasAppId: !!process.env.WOOVI_APP_ID,
       hasFromPixKey: !!process.env.WOOVI_FROM_PIX_KEY,
-      apiUrl: process.env.WOOVI_API_URL || 'https://api.woovi.com',
+      apiUrl: normalizeWooviApiUrl(process.env.WOOVI_API_URL),
       fromPixKey: process.env.WOOVI_FROM_PIX_KEY || null,
       hasWebhookSecret: !!process.env.WOOVI_WEBHOOK_SECRET,
       webhookUrl: 'https://api.nextgenassets.com.br/v1/webhooks/woovi'
@@ -871,7 +872,7 @@ export class WebhooksAdminController {
   @Post('woovi-register')
   async wooviRegister(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     
     if (!appId) {
       return { success: false, error: 'WOOVI_APP_ID nao configurado' };
@@ -1089,7 +1090,7 @@ export class WebhooksAdminController {
   @Post('woovi-pixout')
   async wooviPixOut(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
 
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
 
@@ -1118,7 +1119,7 @@ export class WebhooksAdminController {
   @Post('woovi-withdraw-all')
   async wooviWithdrawAll(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     const minCents = body?.minCents || 10;  // mínimo R$ 0,10 pra sacar
 
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
@@ -1178,7 +1179,7 @@ export class WebhooksAdminController {
   @Post('woovi-withdraw')
   async wooviWithdraw(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     const pixKey = body.pixKey;
     const value = body.value;
     
@@ -1209,7 +1210,7 @@ export class WebhooksAdminController {
   @Get('woovi-subaccounts')
   async wooviSubaccounts() {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
 
     try {
@@ -1555,7 +1556,7 @@ export class WebhooksAdminController {
   @Post('woovi-subscription-create')
   async wooviSubscriptionCreate(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
 
@@ -1593,7 +1594,7 @@ export class WebhooksAdminController {
   @Get('woovi-subscription-list')
   async wooviSubscriptionList() {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
 
     try {
@@ -1614,7 +1615,7 @@ export class WebhooksAdminController {
   @Post('woovi-subscription-cancel')
   async wooviSubscriptionCancel(@Body() body: any) {
     const appId = process.env.WOOVI_APP_ID;
-    const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     if (!appId) return { success: false, error: 'WOOVI_APP_ID nao configurado' };
     if (!body.globalID) return { success: false, error: 'globalID required' };
 

@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Headers, HttpException, HttpStatus, Post } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { randomUUID, timingSafeEqual } from 'crypto';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const prisma = new PrismaClient();
 let ensured: Promise<unknown> | null = null;
@@ -69,7 +70,7 @@ export class NexOfficeReceivingAccountController {
   }
   private actionsEnabled(){return String(process.env.NEXOFFICE_RECEIVING_ACCOUNT_ACTIONS_ENABLED||process.env.NEXOFFICE_FINANCIAL_ACTIONS_ENABLED||'false').toLowerCase()==='true'}
   private requireAction(body:any){if(!this.actionsEnabled())throw new HttpException({success:false,error:'receiving_account_actions_disabled'},HttpStatus.CONFLICT);if(body?.humanApproved!==true)throw new HttpException({success:false,error:'human_approval_required'},HttpStatus.CONFLICT)}
-  private config(){const appId=clean(process.env.WOOVI_APP_ID,1000);const base=clean(process.env.WOOVI_API_URL||'https://api.woovi.com',500).replace(/\/$/,'');return{appId,base,sandbox:base.includes('woovi-sandbox.com')}}
+  private config(){const appId=clean(process.env.WOOVI_APP_ID,1000);const base=normalizeWooviApiUrl(clean(process.env.WOOVI_API_URL,500));return{appId,base,sandbox:base.includes('woovi-sandbox.com')}}
   private async woovi(method:'GET'|'POST'|'DELETE',path:string,body?:any){
     const{appId,base}=this.config();
     if(!appId)throw new HttpException({success:false,error:'woovi_not_configured'},HttpStatus.SERVICE_UNAVAILABLE);

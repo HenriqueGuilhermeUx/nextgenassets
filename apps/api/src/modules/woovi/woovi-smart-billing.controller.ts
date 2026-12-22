@@ -10,6 +10,7 @@ import { Body, Controller, Get, Post } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { randomUUID } from 'crypto';
 import { WooviPixAdapter } from './woovi-pix-adapter';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const prisma = new PrismaClient();
 
@@ -32,7 +33,7 @@ export class WooviSmartBillingController {
     return {
       success: true,
       service: 'woovi-smart-billing-split',
-      apiUrl: process.env.WOOVI_API_URL || 'https://api.woovi.com',
+      apiUrl: normalizeWooviApiUrl(process.env.WOOVI_API_URL),
       hasAppId: !!process.env.WOOVI_APP_ID,
       hasNextgenPixKey: !!(process.env.WOOVI_NEXTGEN_PIX_KEY || process.env.WOOVI_FROM_PIX_KEY),
       defaultRules: {
