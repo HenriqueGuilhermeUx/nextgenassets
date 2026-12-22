@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Headers, Post, Query } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { randomUUID } from 'crypto';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const prisma = new PrismaClient();
 
@@ -270,7 +271,7 @@ export class WooviSubaccountsController {
     const appId = process.env.WOOVI_APP_ID || '';
     if (!appId) return { ok: false, status: 0, data: { error: 'MISSING_WOOVI_APP_ID' }, text: 'MISSING_WOOVI_APP_ID' };
 
-    const base = (process.env.WOOVI_API_URL || 'https://api.woovi.com').replace(/\/$/, '');
+    const base = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
     const response = await fetch(`${base}${path}`, {
       method,
       headers: { Authorization: appId, 'Content-Type': 'application/json', Accept: 'application/json' },

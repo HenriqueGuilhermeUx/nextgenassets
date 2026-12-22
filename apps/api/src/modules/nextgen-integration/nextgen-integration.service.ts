@@ -8,6 +8,7 @@ import { Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaClient } from '@prisma/client';
 import * as https from 'https';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const logger = new Logger('NextGenIntegration');
 const prisma = new PrismaClient();
@@ -264,7 +265,7 @@ export class NextGenIntegrationService {
   }
 
   private async callWoovi(path: string, body: any, method = 'POST'): Promise<any> {
-    const url = `${process.env.WOOVI_API_URL}${path}`;
+    const url = `${normalizeWooviApiUrl(process.env.WOOVI_API_URL)}${path}`;
     return new Promise((resolve, reject) => {
       const data = JSON.stringify(body);
       const req = https.request({

@@ -8,6 +8,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaClient } from '@prisma/client';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const prisma = new PrismaClient();
 const logger = new Logger('WooviAutoWithdraw');
@@ -22,7 +23,7 @@ export class WooviCronService {
   async autoWithdrawAll() {
     try {
       const appId = process.env.WOOVI_APP_ID;
-      const apiUrl = process.env.WOOVI_API_URL || 'https://api.woovi.com';
+      const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
       const minCents = parseInt(process.env.AUTO_WITHDRAW_MIN_CENTS || '100'); // R$ 1,00 default
 
       if (!appId) {

@@ -31,6 +31,16 @@
 //   }
 // ============================================
 
+
+/** Woovi descontinuará api.openpix.com.br/api.openpix.com e /api/openpix/v1.
+ *  Normaliza env antiga para o domínio novo (sandbox preservado). */
+export function normalizeWooviApiUrl(value?: string): string {
+  return (value || 'https://api.woovi.com')
+    .replace(/\/api\/openpix\/v1\/?$/, '')
+    .replace(/^https:\/\/api\.openpix\.com(\.br)?/, 'https://api.woovi.com')
+    .replace(/\/$/, '');
+}
+
 export interface WooviConfig {
   apiUrl: string;
   appId: string;
@@ -41,7 +51,7 @@ export interface WooviConfig {
 
 export function buildWooviConfig(env: NodeJS.ProcessEnv = process.env): WooviConfig {
   return {
-    apiUrl: env.WOOVI_API_URL || 'https://api.woovi.com',
+    apiUrl: normalizeWooviApiUrl(env.WOOVI_API_URL),
     appId: env.WOOVI_APP_ID || '',
     fromPixKey: env.WOOVI_FROM_PIX_KEY || '',
     webhookSecret: env.WOOVI_WEBHOOK_SECRET || '',

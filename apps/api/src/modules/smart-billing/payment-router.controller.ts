@@ -9,6 +9,7 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { randomUUID } from 'crypto';
+import { normalizeWooviApiUrl } from '../../config/woovi.config';
 
 const prisma = new PrismaClient();
 
@@ -28,7 +29,7 @@ export class PaymentRouterController {
         enabled: process.env.WOOVI_ENABLED !== 'false',
         hasAppId: !!process.env.WOOVI_APP_ID,
         hasNextgenPixKey: !!(process.env.WOOVI_NEXTGEN_PIX_KEY || process.env.WOOVI_FROM_PIX_KEY),
-        apiUrl: process.env.WOOVI_API_URL || 'https://api.woovi.com'
+        apiUrl: normalizeWooviApiUrl(process.env.WOOVI_API_URL)
       },
       routes: [
         'POST /v1/company-billing/payment-router/calculate',
@@ -104,7 +105,7 @@ export class PaymentRouterController {
       expiresIn: body.expiresIn || 3600
     };
 
-    const apiUrl = (process.env.WOOVI_API_URL || 'https://api.woovi.com').replace(/\/$/, '');
+    const apiUrl = normalizeWooviApiUrl(process.env.WOOVI_API_URL);
 
     try {
       const response = await fetch(`${apiUrl}/api/v1/charge`, {
