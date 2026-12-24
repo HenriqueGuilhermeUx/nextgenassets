@@ -200,7 +200,7 @@ base64 -i ~/caminho/certificado-efi.p12 | tr -d '\n' | xclip -selection clipboar
 
 #### Woovi (Pix + Subcontas)
 ```
-WOOVI_API_URL=https://api.woovi.com/v1
+WOOVI_API_URL=https://api.woovi.com
 WOOVI_APP_ID=app_xxxxx
 WOOVI_API_KEY=xxxxx
 WOOVI_SANDBOX=true

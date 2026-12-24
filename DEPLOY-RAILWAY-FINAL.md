@@ -276,7 +276,7 @@ Arquivo `/workspace/orkest/railway.json`:
 | `EFI_CLIENT_SECRET` | `Client_Secret_xxxxx` |
 | `EFI_PIX_KEY` | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
 | `EFI_CERTIFICATE_BASE64` | *(base64 do .p12)* |
-| `WOOVI_API_URL` | `https://api.woovi.com/v1` |
+| `WOOVI_API_URL` | `https://api.woovi.com` |
 | `WOOVI_APP_ID` | `app_xxxxx` |
 | `WOOVI_API_KEY` | `xxxxx` |
 | `WHATSAPP_PROVIDER` | `zapi` |

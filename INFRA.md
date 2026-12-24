@@ -414,7 +414,7 @@ EFI_CERTIFICATE_PATH=/opt/nextgen-assets/certs/efi.p12
 
 **Config (.env):**
 ```bash
-WOOVI_API_URL=https://api.woovi.com/v1
+WOOVI_API_URL=https://api.woovi.com
 WOOVI_APP_ID=app_xxxxx
 WOOVI_API_KEY=xxxxx
 ```

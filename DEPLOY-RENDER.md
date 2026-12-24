@@ -123,7 +123,7 @@ services:
       - key: WOOVI_API_KEY
         sync: false
       - key: WOOVI_API_URL
-        value: https://api.woovi.com/v1
+        value: https://api.woovi.com
       # === WhatsApp ===
       - key: WHATSAPP_PROVIDER
         value: zapi
