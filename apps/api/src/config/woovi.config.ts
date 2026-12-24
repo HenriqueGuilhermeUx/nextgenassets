@@ -35,10 +35,16 @@
 /** Woovi descontinuará api.openpix.com.br/api.openpix.com e /api/openpix/v1.
  *  Normaliza env antiga para o domínio novo (sandbox preservado). */
 export function normalizeWooviApiUrl(value?: string): string {
-  return (value || 'https://api.woovi.com')
-    .replace(/\/api\/openpix\/v1\/?$/, '')
-    .replace(/^https:\/\/api\.openpix\.com(\.br)?/, 'https://api.woovi.com')
-    .replace(/\/$/, '');
+  // Call sites já acrescentam /api/v1/...; docs antigas ensinavam
+  // WOOVI_API_URL=https://api.woovi.com/v1 (gerava /v1/api/v1/...).
+  const raw = String(value || '').trim();
+  return (raw || 'https://api.woovi.com')
+    .replace(/\/+$/, '')
+    .replace(/\/api\/openpix\/v1$/, '')
+    .replace(/\/api\/v1$/, '')
+    .replace(/\/v1$/, '')
+    .replace(/^https?:\/\/api\.openpix\.com(\.br)?(?=\/|$)/, 'https://api.woovi.com')
+    .replace(/\/+$/, '');
 }
 
 export interface WooviConfig {

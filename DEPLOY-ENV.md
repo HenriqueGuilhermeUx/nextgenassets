@@ -84,7 +84,7 @@ base64 -i caminho-do-certificado.p12 | tr -d '\n' > cert-base64.txt
 #### Woovi (Pix + Subcontas)
 | Key | Exemplo | Onde conseguir |
 |---|---|---|
-| `WOOVI_API_URL` | `https://api.woovi.com/v1` | Fixo |
+| `WOOVI_API_URL` | `https://api.woovi.com` | Fixo |
 | `WOOVI_APP_ID` | `app_xxxxx` | [woovi.com](https://woovi.com) > API |
 | `WOOVI_API_KEY` | `xxxxxxxxxxxxxxxxxxxx` | Mesmo lugar |
 
@@ -249,7 +249,7 @@ curl -X POST "https://api-hml.efi.com.br/v1/oauth/token" \
 
 ### Woovi (sandbox)
 ```bash
-curl "https://api.woovi.com/v1/account" \
+curl "https://api.woovi.com/api/v1/account" \
   -H "Authorization: $WOOVI_API_KEY"
 ```
 

@@ -272,7 +272,7 @@ EFI_CERTIFICATE_BASE64
 ```
 WOOVI_API_URL
 ```
-**Value:** `https://api.woovi.com/v1`
+**Value:** `https://api.woovi.com`
 
 ```
 WOOVI_APP_ID
